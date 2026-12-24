@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlannInTime Gantt Template</title>
+<style>
+body{font-family:Arial,sans-serif;margin:24px;color:#111}
+h1{font-size:22px}
+.task{display:grid;grid-template-columns:180px 1fr;align-items:center;margin:10px 0}
+.track{position:relative;height:28px;background:#f1f5f9;border-radius:6px}
+.bar{position:absolute;height:100%;background:#2563eb;border-radius:6px;color:#fff;font-size:12px;display:flex;align-items:center;padding-left:8px;overflow:hidden;white-space:nowrap}
+.done{position:absolute;height:100%;background:#16a34a;border-radius:6px}
+footer{margin-top:32px;font-size:13px;color:#555}
+@media(max-width:700px){.task{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<h1>Project Schedule</h1>
+<p>Edit the tasks in the code below. Change dates, names and progress.</p>
+<div id="gantt"></div>
+
+<footer>
+Planning / Gantt based on <a href="https://plannintime.com">PlannInTime</a> - simple project planning without Excel.
+</footer>
+
+<script>
+// EDIT YOUR TASKS HERE
+const tasks = [
+  { name: "Terrassement", start: "2026-01-05", end: "2026-01-12", progress: 100 },
+  { name: "Fondations", start: "2026-01-13", end: "2026-01-25", progress: 60 },
+  { name: "Elevation murs", start: "2026-01-26", end: "2026-02-15", progress: 0 },
+  { name: "Toiture", start: "2026-02-16", end: "2026-02-28", progress: 0 },
+  { name: "Finitions", start: "2026-03-01", end: "2026-03-20", progress: 0 }
+];
+
+const startDate = new Date(Math.min(...tasks.map(t => new Date(t.start))));
+const endDate = new Date(Math.max(...tasks.map(t => new Date(t.end))));
+const total = endDate - startDate;
+
+document.getElementById("gantt").innerHTML = tasks.map(t => {
+  const left = ((new Date(t.start) - startDate) / total) * 100;
+  const width = ((new Date(t.end) - new Date(t.start)) / total) * 100;
+  return `<div class="task">
+    <div>${t.name}</div>
+    <div class="track">
+      <div class="bar" style="left:${left}%;width:${width}%">
+        <div class="done" style="width:${t.progress}%"></div>
+        <span style="position:relative">${t.progress}%</span>
+      </div>
+    </div>
+  </div>`;
+}).join("");
+</script>
+</body>
+</html>
