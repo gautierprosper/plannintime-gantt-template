@@ -9,7 +9,7 @@ Built for students, freelancers and small teams who need a project schedule with
 
 Open index.html in your browser. That's it.
 
-Live demo: https://plannintime.com
+Live demo: https://gautierprosper.github.io/plannintime-gantt-template/
 
 ## Features
 
@@ -18,12 +18,12 @@ Live demo: https://plannintime.com
 - Today line
 - Print / PDF friendly
 - Works offline, static files only
-- Easy to customize in style.css
+- Easy to customize in index.html
 
 ## Quick start
 
 1. Clone this repo: git clone https://github.com/gautierprosper/plannintime-gantt-template.git
-2. Edit your tasks in data.js
+2. Edit your tasks in index.html
 3. Open index.html
 
 ## Use it in your project
